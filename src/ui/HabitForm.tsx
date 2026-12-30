@@ -19,7 +19,7 @@ export function HabitForm({ title, action, habit, onSave, onClose }: Props) {
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) { setError({ field: 'name', text: 'Give the habit a name.' }); document.getElementById('name')?.focus(); return; }
+    if (!name.trim()) { setError({ field: 'name', text: 'Give the habit a name.' }); document.getElementById('habit')?.focus(); return; }
     if (type === 'days' && !days.length) { setError({ field: 'days', text: 'Choose at least one day.' }); return; }
     const schedule: Schedule = type === 'daily' ? { type } : type === 'days' ? { type, days: [...days].sort() } : { type, times };
     try { await onSave({ name: name.trim(), schedule, remindAt: remindAt || null }); onClose(); }
@@ -31,8 +31,8 @@ export function HabitForm({ title, action, habit, onSave, onClose }: Props) {
     <Dialog title={title} onClose={onClose}>
       <form onSubmit={submit} noValidate>
         <div className="field">
-          <label htmlFor="name">Name</label>
-          <input id="name" value={name} maxLength={80} autoComplete="off" autoFocus onChange={(e) => { setName(e.target.value); setError(null); }}
+          <label htmlFor="habit">Habit</label>
+          <input id="habit" name="habit" value={name} maxLength={80} autoComplete="off" autoFocus onChange={(e) => { setName(e.target.value); setError(null); }}
             aria-invalid={error?.field === 'name' || undefined} aria-describedby={error?.field === 'name' ? 'error' : undefined} />
           {error?.field === 'name' && <p id="error" className="error" role="alert">{error.text}</p>}
         </div>
@@ -63,11 +63,21 @@ export function HabitForm({ title, action, habit, onSave, onClose }: Props) {
         </fieldset>
 
         <div className="field">
-          <label htmlFor="remind">Reminder time, optional</label>
-          <div className="inline">
-            <input id="remind" type="time" value={remindAt} onChange={(e) => setRemindAt(e.target.value)} aria-describedby="remind-hint" />
-            {remindAt && <button type="button" className="text" onClick={() => setRemindAt('')}>Clear</button>}
-          </div>
+          {/* Shown only once wanted: an empty time field is a blank box in iPhone Safari. */}
+          {remindAt ? (
+            <>
+              <label htmlFor="remind">Reminder time</label>
+              <div className="inline">
+                <input id="remind" type="time" value={remindAt} onChange={(e) => setRemindAt(e.target.value)} aria-describedby="remind-hint" />
+                <button type="button" className="text" onClick={() => setRemindAt('')}>Remove</button>
+              </div>
+            </>
+          ) : (
+            <>
+              <span className="label">Reminder</span>
+              <button type="button" className="button" aria-describedby="remind-hint" onClick={() => setRemindAt('09:00')}>Set a time</button>
+            </>
+          )}
           <p className="hint" id="remind-hint">Goes to your calendar when you export reminders in Settings.</p>
         </div>
 
