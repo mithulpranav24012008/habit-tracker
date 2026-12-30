@@ -17,7 +17,7 @@ A habit tracker for the browser. No account and no server: your habits stay on y
 
 ## Install on a phone
 
-Open the link above. On an iPhone, use Share, then Add to Home Screen in Safari. On Android, use Install app in Chrome's menu.
+Open the link above. On an iPhone, open it in Safari, tap the menu beside the address, then Share, View More, and Add to Home Screen. Do this before adding habits: the installed app may not share data with Safari. On Android, use Install app in Chrome's menu.
 
 ## Run it yourself
 
