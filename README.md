@@ -2,6 +2,8 @@
 
 A habit tracker for the browser. No account and no server: your habits stay on your device, and it works offline.
 
+**[Try it](https://mithulpranav24012008.github.io/habit-tracker/)**. Your habits are kept in your own browser, so download a backup from Settings now and then.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/demo-dark.png">
   <img src="docs/demo-light.png" alt="Unbroken with sample data. Each habit is a chain of linked days ending in a large circle for today, above a map of the last year.">
@@ -13,7 +15,11 @@ A habit tracker for the browser. No account and no server: your habits stay on y
 - Mark or correct any past day, and see the last year at a glance
 - Reminders through your own calendar, backup and restore, light and dark
 
-## Run
+## Install on a phone
+
+Open the link above. On an iPhone, use Share, then Add to Home Screen in Safari. On Android, use Install app in Chrome's menu.
+
+## Run it yourself
 
 Needs Node 22.12 or newer.
 
@@ -26,7 +32,7 @@ npm run build && npm run preview
 
 Then open http://localhost:4199. For development, use `npm run dev`. For tests, use `npm test`.
 
-To use it on a phone, host the `dist` folder on any static host with HTTPS, then add it to the home screen.
+The `dist` folder works from any static host with HTTPS, in any folder. Pushing to `main` tests this copy and publishes it to GitHub Pages.
 
 ## How streaks work
 
