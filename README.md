@@ -15,7 +15,7 @@ A habit tracker for the browser. No account and no server: your habits stay on y
 
 ## Run
 
-Needs Node 22 or newer.
+Needs Node 22.12 or newer.
 
 ```bash
 git clone https://github.com/mithulpranav24012008/habit-tracker.git
